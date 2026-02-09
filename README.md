@@ -54,8 +54,8 @@ A secure digital vault application for organizing important life documents, plan
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/ing-vault.git
-cd ing-vault
+git clone https://github.com/gibfredg13/vault.git
+cd vault
 
 # Install dependencies
 npm install
