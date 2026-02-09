@@ -1,0 +1,546 @@
+/* Layout Styles - ING.com Design System */
+
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ing-gray-50);
+}
+
+/* Header - ING.com Style */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--ing-white);
+  border-bottom: 1px solid var(--ing-gray-200);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.header-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  text-decoration: none;
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.logo-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.logo-text {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--ing-gray-900);
+  letter-spacing: -0.02em;
+}
+
+.logo-vault {
+  color: var(--ing-orange);
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.hamburger {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--ing-gray-700);
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  background-color: var(--ing-gray-700);
+  left: 0;
+  transition: all var(--transition-fast);
+}
+
+.hamburger::before {
+  top: -6px;
+}
+
+.hamburger::after {
+  bottom: -6px;
+}
+
+.hamburger.open {
+  background-color: transparent;
+}
+
+.hamburger.open::before {
+  transform: rotate(45deg);
+  top: 0;
+}
+
+.hamburger.open::after {
+  transform: rotate(-45deg);
+  bottom: 0;
+}
+
+/* Header Center - Search - ING Style */
+.header-center {
+  flex: 1;
+  max-width: 480px;
+}
+
+.search-form {
+  width: 100%;
+}
+
+.search-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ing-gray-400);
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.625rem 1rem 0.625rem 2.75rem;
+  border: 1px solid var(--ing-gray-300);
+  border-radius: var(--border-radius-md);
+  font-size: 0.9rem;
+  font-family: 'Source Sans Pro', sans-serif;
+  background-color: var(--ing-gray-100);
+  transition: all var(--transition-fast);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--ing-orange);
+  background-color: var(--ing-white);
+  box-shadow: 0 0 0 2px rgba(255, 98, 0, 0.1);
+}
+
+.search-input::placeholder {
+  color: var(--ing-gray-400);
+}
+
+/* Header Right - ING Style */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Notifications Bell - ING Style */
+.notifications-bell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background-color: transparent;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  color: var(--ing-gray-600);
+  transition: all var(--transition-fast);
+}
+
+.notifications-bell:hover {
+  background-color: var(--ing-gray-100);
+  color: var(--ing-orange);
+}
+
+.notification-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background-color: var(--ing-orange);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+}
+
+.security-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  background-color: var(--ing-success-light);
+  border-radius: var(--border-radius-md);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ing-success);
+}
+
+/* Language Toggle - ING Style */
+.language-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background-color: var(--ing-gray-100);
+  border-radius: var(--border-radius-md);
+}
+
+.lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: transparent;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ing-gray-500);
+  transition: all var(--transition-fast);
+}
+
+.lang-btn:hover {
+  background-color: var(--ing-gray-200);
+  color: var(--ing-gray-700);
+}
+
+.lang-btn.active {
+  background-color: var(--ing-orange);
+  color: white;
+}
+
+.flag-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.lang-text {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.progress-indicator {
+  display: flex;
+  align-items: center;
+}
+
+.progress-ring {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+
+.progress-ring svg {
+  transform: rotate(-90deg);
+}
+
+.progress-ring circle {
+  transition: stroke-dasharray var(--transition-slow);
+}
+
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--ing-gray-700);
+}
+
+/* Navigation - ING Style */
+.nav {
+  background-color: var(--ing-white);
+  border-bottom: 1px solid var(--ing-gray-200);
+}
+
+.nav-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  gap: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  color: var(--ing-gray-600);
+  text-decoration: none;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  transition: all var(--transition-fast);
+}
+
+.nav-item:hover {
+  color: var(--ing-orange);
+  text-decoration: none;
+  background-color: var(--ing-gray-50);
+}
+
+.nav-item.active {
+  color: var(--ing-orange);
+  border-bottom-color: var(--ing-orange);
+}
+
+.nav-icon {
+  font-size: 1rem;
+}
+
+/* Main Content - ING Style */
+.main-content {
+  flex: 1;
+  background-color: var(--ing-gray-50);
+}
+
+.content-wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Footer - ING Style */
+.footer {
+  background-color: var(--ing-gray-900);
+  color: var(--ing-gray-300);
+  padding: 1.25rem 0;
+  margin-top: auto;
+}
+
+.footer-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-left p {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ing-gray-400);
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.footer-security {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--ing-success);
+}
+
+.footer-separator {
+  color: var(--ing-gray-600);
+}
+
+/* Notifications */
+.notifications-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  z-index: 1000;
+  max-width: 400px;
+}
+
+.notification {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-lg);
+  animation: slideIn 0.3s ease;
+}
+
+.notification-success {
+  background-color: var(--ing-success-light);
+  border-left: 4px solid var(--ing-success);
+}
+
+.notification-error {
+  background-color: var(--ing-error-light);
+  border-left: 4px solid var(--ing-error);
+}
+
+.notification-info {
+  background-color: var(--ing-info-light);
+  border-left: 4px solid var(--ing-info);
+}
+
+.notification-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.notification-icon {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.notification-success .notification-icon {
+  color: var(--ing-success);
+}
+
+.notification-error .notification-icon {
+  color: var(--ing-error);
+}
+
+.notification-info .notification-icon {
+  color: var(--ing-info);
+}
+
+.notification-message {
+  font-size: 0.875rem;
+  color: var(--ing-gray-700);
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  color: var(--ing-gray-400);
+  cursor: pointer;
+  padding: 0 0.25rem;
+  line-height: 1;
+}
+
+.notification-close:hover {
+  color: var(--ing-gray-600);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .header-content {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .header-center {
+    order: 3;
+    flex-basis: 100%;
+    max-width: 100%;
+    margin-top: 0.75rem;
+  }
+
+  .security-indicator span {
+    display: none;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--ing-white);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .nav.mobile-open {
+    display: block;
+  }
+
+  .nav-content {
+    flex-direction: column;
+    padding: 0.5rem;
+  }
+
+  .nav-item {
+    padding: 1rem;
+    border-bottom: none;
+    border-radius: var(--border-radius-md);
+  }
+
+  .nav-item.active {
+    background-color: var(--ing-orange-pale);
+  }
+
+  .content-wrapper {
+    padding: 1.5rem 1rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .notifications-container {
+    left: 1rem;
+    right: 1rem;
+    max-width: none;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

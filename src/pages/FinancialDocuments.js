@@ -1,0 +1,152 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useVault } from '../context/VaultContext';
+import { useLanguage } from '../context/LanguageContext';
+import Breadcrumb from '../components/shared/Breadcrumb';
+import DocumentCard from '../components/shared/DocumentCard';
+import './CategoryPage.css';
+
+const FinancialDocuments = () => {
+  const { documents, calculateProgress } = useVault();
+  const { t } = useLanguage();
+  const [filter, setFilter] = useState('all');
+  const [searchTerm, setSearchTerm] = useState('');
+  
+  const progress = calculateProgress('financialDocuments');
+  const financialDocs = documents.financialDocuments;
+
+  // Group documents by subcategory with translation keys
+  const documentGroups = {
+    'group.insuranceProtection': ['lifeInsurance', 'annuityContracts'],
+    'group.investmentRetirement': ['retirementAccounts', 'investmentAccounts'],
+    'group.bankingCredit': ['bankAccounts', 'creditCards', 'loanDocuments'],
+    'group.propertyAssets': ['propertyDeeds', 'rentalAgreements', 'vehicleTitles'],
+    'group.purchasesWarranties': ['warranties', 'digitalReceipts'],
+  };
+
+  const filteredDocs = Object.entries(financialDocs).filter(([key, doc]) => {
+    const matchesSearch = doc.title.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesFilter = filter === 'all' || 
+      (filter === 'completed' && doc.completed) || 
+      (filter === 'pending' && !doc.completed);
+    return matchesSearch && matchesFilter;
+  });
+
+  return (
+    <div className="category-page">
+      <Breadcrumb 
+        items={[
+          { label: t('nav.dashboard'), path: '/dashboard' },
+          { label: t('category.financialDocuments') }
+        ]} 
+      />
+
+      <div className="category-header">
+        <div className="category-header-content">
+          <div className="category-icon-large">💰</div>
+          <div>
+            <h1>{t('category.financialDocuments')}</h1>
+            <p>{t('category.financialDocumentsDesc')}</p>
+          </div>
+        </div>
+        <div className="category-progress-card">
+          <div className="progress-stats">
+            <div className="stat">
+              <span className="stat-value">{progress.completed}</span>
+              <span className="stat-label">{t('category.completed')}</span>
+            </div>
+            <div className="stat-divider"></div>
+            <div className="stat">
+              <span className="stat-value">{progress.total - progress.completed}</span>
+              <span className="stat-label">{t('category.remaining')}</span>
+            </div>
+          </div>
+          <div className="progress-bar">
+            <div className="progress-fill" style={{ width: `${progress.percentage}%` }}></div>
+          </div>
+          <span className="progress-text">{progress.percentage}{t('category.complete')}</span>
+        </div>
+      </div>
+
+      <div className="category-controls">
+        <div className="search-filter-group">
+          <div className="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input
+              type="text"
+              placeholder={t('category.searchDocuments')}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
+          <div className="filter-buttons">
+            <button 
+              className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
+              onClick={() => setFilter('all')}
+            >
+              {t('category.all')} ({Object.keys(financialDocs).length})
+            </button>
+            <button 
+              className={`filter-btn ${filter === 'completed' ? 'active' : ''}`}
+              onClick={() => setFilter('completed')}
+            >
+              {t('category.completed')} ({progress.completed})
+            </button>
+            <button 
+              className={`filter-btn ${filter === 'pending' ? 'active' : ''}`}
+              onClick={() => setFilter('pending')}
+            >
+              {t('category.pending')} ({progress.total - progress.completed})
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {Object.entries(documentGroups).map(([groupKey, docKeys]) => {
+        const groupDocs = docKeys
+          .filter(key => filteredDocs.some(([k]) => k === key))
+          .map(key => [key, financialDocs[key]]);
+        
+        if (groupDocs.length === 0) return null;
+
+        return (
+          <div key={groupKey} className="document-group">
+            <h2 className="group-title">{t(groupKey)}</h2>
+            <div className="documents-grid">
+              {groupDocs.map(([key, doc]) => (
+                <DocumentCard
+                  key={key}
+                  docKey={key}
+                  document={doc}
+                  category="financialDocuments"
+                  basePath="/financial-documents"
+                />
+              ))}
+            </div>
+          </div>
+        );
+      })}
+
+      {filteredDocs.length === 0 && (
+        <div className="no-results">
+          <span className="no-results-icon">🔍</span>
+          <h3>{t('category.noResults')}</h3>
+          <p>{t('category.noResultsDesc')}</p>
+        </div>
+      )}
+
+      <div className="help-card">
+        <div className="help-icon">💡</div>
+        <div className="help-content">
+          <h4>{t('financialDocuments.whyMatter')}</h4>
+          <p>{t('financialDocuments.whyMatterDesc')}</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default FinancialDocuments;

@@ -1,0 +1,94 @@
+.document-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--ing-white);
+  border-radius: var(--border-radius-lg);
+  padding: 1.25rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+}
+
+.document-card:hover {
+  border-color: var(--ing-orange);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.doc-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.doc-icon {
+  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ing-gray-100);
+  border-radius: var(--border-radius-md);
+}
+
+.doc-status-badge {
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.doc-status-badge.completed {
+  background: var(--ing-success-light);
+  color: var(--ing-success);
+}
+
+.doc-status-badge.pending {
+  background: var(--ing-gray-200);
+  color: var(--ing-gray-500);
+}
+
+.doc-title {
+  font-size: 0.95rem;
+  color: var(--ing-gray-800);
+  font-weight: 500;
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.doc-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ing-gray-100);
+  font-size: 0.75rem;
+  color: var(--ing-gray-500);
+}
+
+.doc-files-count {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.doc-updated {
+  flex: 1;
+}
+
+.doc-arrow {
+  color: var(--ing-orange);
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: all var(--transition-fast);
+}
+
+.document-card:hover .doc-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}

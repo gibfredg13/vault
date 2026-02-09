@@ -1,0 +1,524 @@
+.premium-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+.premium-modal {
+  background: white;
+  border-radius: 16px;
+  width: 95%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.premium-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+}
+
+.premium-header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.premium-icon {
+  font-size: 2rem;
+}
+
+.premium-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: white;
+}
+
+.premium-header p {
+  margin: 2px 0 0 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.close-premium-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  color: white;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.close-premium-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Content */
+.premium-content {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Tiers Grid */
+.tiers-section {
+  margin-bottom: 32px;
+}
+
+.tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.tier-card {
+  position: relative;
+  background: #f9fafb;
+  border: 2px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.tier-card:hover {
+  border-color: #FF6200;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(255, 98, 0, 0.15);
+}
+
+.tier-card.popular {
+  border-color: #FF6200;
+  background: linear-gradient(135deg, #fff5f0 0%, #fff 100%);
+}
+
+.tier-card.current {
+  border-color: #22c55e;
+}
+
+.popular-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 16px;
+  background: linear-gradient(135deg, #FF6200 0%, #FF8533 100%);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.current-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 16px;
+  background: #22c55e;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.tier-card h3 {
+  margin: 0 0 12px 0;
+  font-size: 1.25rem;
+  color: #1f2937;
+}
+
+.tier-price {
+  margin-bottom: 12px;
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #FF6200;
+}
+
+.price-per {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.tier-description {
+  margin: 0 0 20px 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+.tier-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+  text-align: left;
+}
+
+.tier-features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 0.85rem;
+  color: #374151;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.tier-features li:last-child {
+  border-bottom: none;
+}
+
+.tier-features li.not-included {
+  color: #9ca3af;
+}
+
+.tier-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tier-btn.primary {
+  background: linear-gradient(135deg, #FF6200 0%, #FF8533 100%);
+  color: white;
+}
+
+.tier-btn.primary:hover {
+  background: linear-gradient(135deg, #e55a00 0%, #FF6200 100%);
+}
+
+.tier-btn.secondary {
+  background: #1f2937;
+  color: white;
+}
+
+.tier-btn.secondary:hover {
+  background: #374151;
+}
+
+.tier-btn.current {
+  background: #e5e7eb;
+  color: #6b7280;
+  cursor: default;
+}
+
+/* Feature Sections */
+.feature-section {
+  margin-bottom: 24px;
+  padding: 20px;
+  background: #f9fafb;
+  border-radius: 16px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.section-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #1f2937;
+}
+
+.included-badge {
+  padding: 4px 12px;
+  background: #dcfce7;
+  color: #16a34a;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+/* Concierge Services */
+.concierge-services {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.concierge-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.concierge-card:hover {
+  border-color: #FF6200;
+}
+
+.concierge-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.concierge-card h4 {
+  margin: 0 0 6px 0;
+  font-size: 0.95rem;
+  color: #1f2937;
+}
+
+.concierge-card p {
+  margin: 0 0 12px 0;
+  font-size: 0.8rem;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+.request-service-btn {
+  padding: 8px 16px;
+  background: #e5e7eb;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.request-service-btn:hover {
+  background: #FF6200;
+  color: white;
+}
+
+/* Credits Card */
+.credits-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  gap: 24px;
+}
+
+.credits-balance {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.balance-visual {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.credits-circle {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.balance-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.balance-amount {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FF6200;
+}
+
+.balance-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.balance-info p {
+  margin: 0 0 4px 0;
+  font-size: 0.85rem;
+  color: #374151;
+  text-align: center;
+}
+
+.expires {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.credits-history {
+  flex: 1;
+  border-left: 1px solid #e5e7eb;
+  padding-left: 24px;
+}
+
+.credits-history h4 {
+  margin: 0 0 12px 0;
+  font-size: 0.9rem;
+  color: #1f2937;
+}
+
+.credits-history ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.credits-history li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 0.85rem;
+}
+
+.credits-history li:last-child {
+  border-bottom: none;
+}
+
+.usage-service {
+  color: #374151;
+  flex: 1;
+}
+
+.usage-date {
+  color: #9ca3af;
+  margin: 0 16px;
+}
+
+.usage-amount {
+  color: #ef4444;
+  font-weight: 500;
+}
+
+/* ING Benefit */
+.ing-benefit {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: linear-gradient(135deg, #fff5f0 0%, #ffe4d4 100%);
+  border: 1px solid #FF6200;
+  border-radius: 12px;
+}
+
+.ing-logo {
+  width: 50px;
+  height: 50px;
+  background: #FF6200;
+  color: white;
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.benefit-content {
+  flex: 1;
+}
+
+.benefit-content h4 {
+  margin: 0 0 4px 0;
+  font-size: 1rem;
+  color: #1f2937;
+}
+
+.benefit-content p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.discount-badge {
+  padding: 8px 16px;
+  background: #FF6200;
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tiers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tier-card {
+    margin-top: 16px;
+  }
+
+  .concierge-services {
+    grid-template-columns: 1fr;
+  }
+
+  .credits-card {
+    flex-direction: column;
+  }
+
+  .credits-history {
+    border-left: none;
+    border-top: 1px solid #e5e7eb;
+    padding-left: 0;
+    padding-top: 16px;
+  }
+
+  .ing-benefit {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .premium-modal {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 0;
+  }
+
+  .premium-content {
+    padding: 16px;
+  }
+}

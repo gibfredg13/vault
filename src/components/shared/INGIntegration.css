@@ -1,0 +1,777 @@
+.ing-integration-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+.ing-integration-modal {
+  background: white;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 750px;
+  max-height: 85vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.ing-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #FF6200 0%, #FF8533 100%);
+}
+
+.ing-header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ing-logo-box {
+  width: 44px;
+  height: 44px;
+  background: white;
+  color: #FF6200;
+  font-weight: 800;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.ing-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: white;
+}
+
+.ing-header p {
+  margin: 2px 0 0 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.close-ing-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  color: white;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.close-ing-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Tabs */
+.ing-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  overflow-x: auto;
+}
+
+.ing-tab {
+  padding: 10px 16px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.ing-tab:hover {
+  background: #fff;
+  color: #1f2937;
+}
+
+.ing-tab.active {
+  background: #FF6200;
+  color: white;
+}
+
+/* Content */
+.ing-content {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Accounts Section */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #1f2937;
+}
+
+.sync-all-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #FF6200;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sync-all-btn:hover {
+  background: #e55a00;
+}
+
+.accounts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.account-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #f9fafb;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.account-icon {
+  font-size: 2rem;
+}
+
+.account-info {
+  flex: 1;
+}
+
+.account-info h4 {
+  margin: 0 0 4px 0;
+  font-size: 1rem;
+  color: #1f2937;
+}
+
+.account-number {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+  font-family: monospace;
+}
+
+.sync-time {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.account-balance {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.balance-amount {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auto-sync-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.auto-sync-toggle input {
+  accent-color: #FF6200;
+}
+
+.sync-btn {
+  width: 32px;
+  height: 32px;
+  background: #e5e7eb;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4b5563;
+  transition: all 0.2s;
+}
+
+.sync-btn:hover {
+  background: #d1d5db;
+}
+
+.sync-btn.syncing svg {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.integration-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  background: #fff5f0;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+}
+
+.integration-note p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #c2410c;
+}
+
+/* Investments Section */
+.portfolio-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+  border-radius: 16px;
+  margin-bottom: 24px;
+}
+
+.portfolio-value .label {
+  display: block;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 4px;
+}
+
+.portfolio-value .value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: white;
+}
+
+.portfolio-gain {
+  text-align: right;
+}
+
+.portfolio-gain.positive {
+  color: #22c55e;
+}
+
+.gain-amount {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.gain-percent {
+  font-size: 0.85rem;
+  background: rgba(34, 197, 94, 0.2);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.holdings-section h4 {
+  margin: 0 0 16px 0;
+  font-size: 1rem;
+  color: #1f2937;
+}
+
+.holdings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.holding-item {
+  display: grid;
+  grid-template-columns: 1fr 150px 100px;
+  align-items: center;
+  gap: 16px;
+}
+
+.holding-name {
+  font-size: 0.9rem;
+  color: #1f2937;
+}
+
+.holding-allocation {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-left: 8px;
+}
+
+.holding-bar {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.holding-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.holding-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1f2937;
+  text-align: right;
+}
+
+.sync-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 12px 16px;
+  background: #f0fdf4;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #166534;
+}
+
+.sync-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d1d5db;
+}
+
+.sync-indicator.active {
+  background: #22c55e;
+}
+
+.last-sync {
+  margin-left: auto;
+  color: #9ca3af;
+}
+
+/* Insurance Section */
+.insurance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.insurance-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #f9fafb;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.insurance-card.synced {
+  border-left: 3px solid #22c55e;
+}
+
+.insurance-card.not-synced {
+  border-left: 3px solid #d1d5db;
+}
+
+.insurance-icon {
+  font-size: 2rem;
+}
+
+.insurance-info {
+  flex: 1;
+}
+
+.insurance-info h4 {
+  margin: 0 0 4px 0;
+  font-size: 0.95rem;
+  color: #1f2937;
+}
+
+.policy-number {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #9ca3af;
+  font-family: monospace;
+}
+
+.insurance-details {
+  display: flex;
+  gap: 16px;
+  margin: 8px 0;
+  font-size: 0.85rem;
+}
+
+.coverage {
+  color: #1f2937;
+}
+
+.premium {
+  color: #6b7280;
+}
+
+.end-date {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.insurance-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.sync-status-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.sync-status-badge.synced {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.link-btn {
+  padding: 8px 16px;
+  background: #FF6200;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.link-btn:hover {
+  background: #e55a00;
+}
+
+.insurance-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+}
+
+.tip-icon {
+  font-size: 1.25rem;
+}
+
+.insurance-tip p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #166534;
+}
+
+/* Mortgage Section */
+.mortgage-card {
+  background: linear-gradient(135deg, #f9fafb 0%, #fff 100%);
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.mortgage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.mortgage-type {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.mortgage-bank {
+  padding: 4px 12px;
+  background: #FF6200;
+  color: white;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.mortgage-property {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.mortgage-progress {
+  margin-bottom: 24px;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+.progress-bar {
+  height: 12px;
+  background: #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%);
+  border-radius: 6px;
+}
+
+.progress-amounts {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+.progress-amounts span:first-child {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.progress-amounts span:last-child {
+  color: #6b7280;
+}
+
+.mortgage-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.detail-item {
+  padding: 12px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.detail-label {
+  display: block;
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+
+.detail-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.mortgage-documents h4 {
+  margin: 0 0 16px 0;
+  font-size: 1rem;
+  color: #1f2937;
+}
+
+.doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.doc-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.doc-item.imported {
+  background: #f0fdf4;
+}
+
+.doc-icon {
+  font-size: 1.25rem;
+}
+
+.doc-name {
+  flex: 1;
+  font-size: 0.9rem;
+  color: #1f2937;
+}
+
+.doc-status {
+  font-size: 0.8rem;
+  color: #16a34a;
+}
+
+.import-doc-btn {
+  padding: 6px 12px;
+  background: #e5e7eb;
+  color: #374151;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.import-doc-btn:hover {
+  background: #d1d5db;
+}
+
+.no-mortgage {
+  text-align: center;
+  padding: 48px 20px;
+}
+
+.no-mortgage-icon {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.no-mortgage h4 {
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+  color: #1f2937;
+}
+
+.no-mortgage p {
+  margin: 0 0 20px 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.link-mortgage-btn {
+  padding: 12px 24px;
+  background: #FF6200;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.link-mortgage-btn:hover {
+  background: #e55a00;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .ing-integration-modal {
+    width: 95%;
+    max-height: 90vh;
+  }
+
+  .ing-content {
+    padding: 16px;
+  }
+
+  .account-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .account-balance {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .holding-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .insurance-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .insurance-actions {
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  .mortgage-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-summary {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .portfolio-gain {
+    text-align: center;
+  }
+}
